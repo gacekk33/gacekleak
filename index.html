@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#090909">
-  <meta name="description" content="GACEKLEAK — prywatne archiwum przecieków.">
-  <title>GACEKLEAK — ARCHIVE</title>
+  <meta name="description" content="GACEKLEAK prywatne archiwum przecieków.">
+  <title>GACEKLEAK ARCHIVE</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -145,7 +145,7 @@
   </main>
 
   <footer class="wrap">
-    <div>© 2026 <strong>GACEKLEAK</strong> — DIGITAL ARCHIVE</div>
+    <div>© 2026 <strong>GACEKLEAK</strong> DIGITAL ARCHIVE</div>
     <div>21 FILES · ALL RIGHTS RESERVED</div>
   </footer>
 
@@ -160,12 +160,35 @@
         <img id="modalImage" src="" alt="Podgląd pliku">
         <button class="modal-btn next" id="next" aria-label="Następne zdjęcie">›</button>
       </div>
-      <div class="modal-caption" id="modalCaption">01 / 13</div>
+      <div class="modal-caption" id="modalCaption">01 / 21</div>
     </div>
   </div>
 
   <script>
-    const files = ["Messenger_creation_6D0C4F9A-FD98-46E8-B016-F217E687B803.jpeg", "Messenger_creation_63D0AD50-4187-446D-9D4E-0E626AB8E7C5.jpeg", "Messenger_creation_070CB3D4-39B9-4B01-B9DC-075CA0603EF5.jpeg", "Messenger_creation_99F1198E-D598-43BA-99C1-24733725032F.jpeg", "Messenger_creation_377BDA70-02D4-4932-8A5B-6A3C434E165D.jpeg", "Messenger_creation_3653AE3D-C2F0-40DD-BD40-82F2218B5B5D.png", "Messenger_creation_51517CEF-2865-4457-BE3F-A8715CD8D4FB.jpeg", "Messenger_creation_1442708684051934.jpeg", "Messenger_creation_1882725156237293.jpeg", "Messenger_creation_C7DEE22C-E8FF-48BD-9BFC-8FA561E5BCA3.jpeg", "Messenger_creation_D3B61D4C-E822-49AA-87CC-3D34FB91B4E4.jpeg", "Messenger_creation_D3F771D6-2C2A-4F73-B455-F2E94FEBD689.png", "Messenger_creation_D6537A68-1734-4BF7-A442-CB88F227BA68.jpeg", "Messenger_creation_EE9F6ED2-50EA-4BD0-B1C1-2D78712E38D5.png", "Messenger_creation_F2AA8F73-B6BD-489E-8F08-10C6DC852455.jpeg", "Messenger_creation_F57BB0E9-49EF-4F4A-94F1-CF968540B4BC.jpeg", "received_919956400754308.jpeg", "received_1068480189124861.jpeg", "received_1387560189680720.jpeg", "received_1581789572783483.jpeg", "Screenshot_2026-12-01-07-29-22-450ef9f5a0f3fc24b6f0ffc8843167fe4.jpg"];
+    const files = [
+      "Messenger_creation_6D0C4F9A-FD98-46E8-B016-F217E687B803.jpeg",
+      "Messenger_creation_63D0AD50-4187-446D-9D4E-0E626AB8E7C5.jpeg",
+      "Messenger_creation_070CB3D4-39B9-4B01-B9DC-075CA0603EF5.jpeg",
+      "Messenger_creation_99F1198E-D598-43BA-99C1-24733725032F.jpeg",
+      "Messenger_creation_377BDA70-02D4-4932-8A5B-6A3C434E165D.jpeg",
+      "Messenger_creation_3653AE3D-C2F0-40DD-BD40-82F22181BB5D.png",
+      "Messenger_creation_51517CEF-2865-4457-BE3F-A8715CD8D4FB.jpeg",
+      "Messenger_creation_1442708684051934.jpeg",
+      "Messenger_creation_1882725156237293.jpeg",
+      "Messenger_creation_C7DEE22C-E8FF-488D-9BFC-8FA561E5BCA3.jpeg",
+      "Messenger_creation_D3B61D4C-E822-49AA-87CC-3D34FB91B4E4.jpeg",
+      "Messenger_creation_D3F771D6-2C2A-4F73-B455-F2E94FEBD689.png",
+      "Messenger_creation_D6537A68-1734-4BF7-A442-CB88F227BA68.jpeg",
+      "Messenger_creation_EE9F6ED2-50EA-4BD0-B1C1-2D78712E38D5.png",
+      "Messenger_creation_F2AA8F73-B6BD-489E-8F08-10C6DC852455.jpeg",
+      "Messenger_creation_F57BB0E9-49EF-4F4A-94F1-CF968540B4BC.jpeg",
+      "received_919956400754308.jpeg",
+      "received_1068480189124861.jpeg",
+      "received_1387560189680720.jpeg",
+      "received_1581789572783483.jpeg",
+      "Screenshot_2026-12-01-07-29-22-45_50ef9f5a0f3fc24b6f0ffc8843167fe4.jpg"
+    ];
+
     const gallery = document.getElementById('gallery');
     const search = document.getElementById('search');
     const counter = document.getElementById('counter');
@@ -174,17 +197,18 @@
     const modalImage = document.getElementById('modalImage');
     const modalName = document.getElementById('modalName');
     const modalCaption = document.getElementById('modalCaption');
+
     let currentIndex = 0;
-    let visibleFiles = [...files];
 
     function render(list) {
-      visibleFiles = list;
       gallery.innerHTML = '';
+
       list.forEach((file, index) => {
         const originalIndex = files.indexOf(file);
         const card = document.createElement('article');
         card.className = 'item';
         card.style.animationDelay = `${Math.min(index * 45, 450)}ms`;
+
         card.innerHTML = `
           <div class="thumb">
             <span class="number">FILE_${String(originalIndex + 1).padStart(2, '0')}</span>
@@ -195,13 +219,17 @@
             <span class="file-name">${file.toUpperCase()}</span>
             <span class="file-type">${file.split(".").pop().toUpperCase()} / IMAGE</span>
           </div>`;
+
         card.addEventListener('click', () => openModal(originalIndex));
+
         card.querySelector('img').addEventListener('error', event => {
           event.currentTarget.style.opacity = '.15';
           event.currentTarget.alt = 'Nie znaleziono pliku ' + file;
         });
+
         gallery.appendChild(card);
       });
+
       counter.textContent = `${list.length} FILES / ${files.length} TOTAL`;
       empty.style.display = list.length ? 'none' : 'block';
     }
@@ -213,17 +241,20 @@
       modal.setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden';
     }
+
     function updateModal() {
       modalImage.src = files[currentIndex];
       modalImage.alt = files[currentIndex];
       modalName.textContent = files[currentIndex].toUpperCase();
       modalCaption.textContent = `${String(currentIndex + 1).padStart(2, '0')} / ${files.length}`;
     }
+
     function closeModal() {
       modal.classList.remove('open');
       modal.setAttribute('aria-hidden', 'true');
       document.body.style.overflow = '';
     }
+
     function move(step) {
       currentIndex = (currentIndex + step + files.length) % files.length;
       updateModal();
@@ -233,16 +264,22 @@
       const term = search.value.trim().toLowerCase();
       render(files.filter(file => file.toLowerCase().includes(term)));
     });
+
     document.getElementById('close').addEventListener('click', closeModal);
     document.getElementById('prev').addEventListener('click', () => move(-1));
     document.getElementById('next').addEventListener('click', () => move(1));
-    modal.addEventListener('click', event => { if (event.target === modal) closeModal(); });
+
+    modal.addEventListener('click', event => {
+      if (event.target === modal) closeModal();
+    });
+
     document.addEventListener('keydown', event => {
       if (!modal.classList.contains('open')) return;
       if (event.key === 'Escape') closeModal();
       if (event.key === 'ArrowLeft') move(-1);
       if (event.key === 'ArrowRight') move(1);
     });
+
     render(files);
   </script>
 </body>
