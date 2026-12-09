@@ -68,6 +68,25 @@
     .search input:focus { border-color:var(--red); box-shadow:0 0 0 3px #ef30381a; }
     .search::before { content:"⌕"; position:absolute; left:14px; top:7px; color:#777; font-size:22px; }
     .sort-label { color:#666; font:10px var(--mono); letter-spacing:1px; }
+
+    .photo-toggle {
+      border:1px solid #383838; background:#111; color:#eee; padding:13px 16px;
+      cursor:pointer; font:10px var(--mono); letter-spacing:1px; white-space:nowrap;
+      transition:.2s;
+    }
+    .photo-toggle:hover { border-color:var(--red); }
+    .photo-toggle.is-off { color:#ff555b; border-color:#8f252a; background:#1b0c0d; }
+
+    .photos-off .thumb img,
+    .photos-off #modalImage {
+      filter:grayscale(1) brightness(.16) !important;
+    }
+    .photos-off .thumb::before {
+      content:"OFF"; position:absolute; z-index:3; inset:0; display:grid;
+      place-items:center; color:#ff555b; font:700 19px var(--mono);
+      letter-spacing:5px; background:rgba(0,0,0,.24); pointer-events:none;
+    }
+
     .gallery { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:15px; }
     .item {
       min-width:0; position:relative; overflow:hidden; background:var(--panel); border:1px solid #242424;
@@ -107,7 +126,7 @@
       .hero { padding:64px 0 38px; } .hero-bottom { align-items:start; flex-direction:column; gap:14px; }
       .hero-code { text-align:left; } .gallery { grid-template-columns:1fr; gap:12px; }
       .thumb { aspect-ratio: 5 / 3; } .tools { align-items:stretch; flex-direction:column; }
-      .search { max-width:none; } .sort-label { text-align:right; }
+      .search { max-width:none; } .sort-label { text-align:right; } .photo-toggle { width:100%; }
       footer { flex-direction:column; gap:10px; } .modal { padding:12px; }
       .prev { left:-5px; } .next { right:-5px; }
     }
@@ -137,6 +156,7 @@
       </div>
       <div class="tools">
         <label class="search"><input id="search" type="search" placeholder="SZUKAJ PLIKU..." autocomplete="off"></label>
+        <button class="photo-toggle" id="photoToggle" type="button" aria-pressed="false">ZDJĘCIA: ON</button>
         <div class="sort-label">SORT: <span style="color:#ddd">NEWEST FIRST</span></div>
       </div>
       <div class="gallery" id="gallery"></div>
@@ -199,6 +219,8 @@
     const modalCaption = document.getElementById('modalCaption');
 
     let currentIndex = 0;
+    let photosOff = false;
+    const photoToggle = document.getElementById('photoToggle');
 
     function render(list) {
       gallery.innerHTML = '';
@@ -259,6 +281,14 @@
       currentIndex = (currentIndex + step + files.length) % files.length;
       updateModal();
     }
+
+    photoToggle.addEventListener('click', () => {
+      photosOff = !photosOff;
+      document.body.classList.toggle('photos-off', photosOff);
+      photoToggle.textContent = photosOff ? 'ZDJĘCIA: OFF' : 'ZDJĘCIA: ON';
+      photoToggle.classList.toggle('is-off', photosOff);
+      photoToggle.setAttribute('aria-pressed', String(photosOff));
+    });
 
     search.addEventListener('input', () => {
       const term = search.value.trim().toLowerCase();
