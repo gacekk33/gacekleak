@@ -68,25 +68,6 @@
     .search input:focus { border-color:var(--red); box-shadow:0 0 0 3px #ef30381a; }
     .search::before { content:"⌕"; position:absolute; left:14px; top:7px; color:#777; font-size:22px; }
     .sort-label { color:#666; font:10px var(--mono); letter-spacing:1px; }
-
-    .photo-toggle {
-      border:1px solid #383838; background:#111; color:#eee; padding:13px 16px;
-      cursor:pointer; font:10px var(--mono); letter-spacing:1px; white-space:nowrap;
-      transition:.2s;
-    }
-    .photo-toggle:hover { border-color:var(--red); }
-    .photo-toggle.is-off { color:#ff555b; border-color:#8f252a; background:#1b0c0d; }
-
-    .photos-off .thumb img,
-    .photos-off #modalImage {
-      filter:grayscale(1) brightness(.16) !important;
-    }
-    .photos-off .thumb::before {
-      content:"OFF"; position:absolute; z-index:3; inset:0; display:grid;
-      place-items:center; color:#ff555b; font:700 19px var(--mono);
-      letter-spacing:5px; background:rgba(0,0,0,.24); pointer-events:none;
-    }
-
     .gallery { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:15px; }
     .item {
       min-width:0; position:relative; overflow:hidden; background:var(--panel); border:1px solid #242424;
@@ -126,7 +107,7 @@
       .hero { padding:64px 0 38px; } .hero-bottom { align-items:start; flex-direction:column; gap:14px; }
       .hero-code { text-align:left; } .gallery { grid-template-columns:1fr; gap:12px; }
       .thumb { aspect-ratio: 5 / 3; } .tools { align-items:stretch; flex-direction:column; }
-      .search { max-width:none; } .sort-label { text-align:right; } .photo-toggle { width:100%; }
+      .search { max-width:none; } .sort-label { text-align:right; }
       footer { flex-direction:column; gap:10px; } .modal { padding:12px; }
       .prev { left:-5px; } .next { right:-5px; }
     }
@@ -156,7 +137,6 @@
       </div>
       <div class="tools">
         <label class="search"><input id="search" type="search" placeholder="SZUKAJ PLIKU..." autocomplete="off"></label>
-        <button class="photo-toggle" id="photoToggle" type="button" aria-pressed="false">ZDJĘCIA: ON</button>
         <div class="sort-label">SORT: <span style="color:#ddd">NEWEST FIRST</span></div>
       </div>
       <div class="gallery" id="gallery"></div>
@@ -185,6 +165,9 @@
   </div>
 
   <script>
+    // USTAWIENIE WIDOCZNOŚCI ZDJĘĆ: true = ON, false = OFF
+    const PHOTOS_ON = false;
+
     const files = [
       "Messenger_creation_6D0C4F9A-FD98-46E8-B016-F217E687B803.jpeg",
       "Messenger_creation_63D0AD50-4187-446D-9D4E-0E626AB8E7C5.jpeg",
@@ -219,8 +202,6 @@
     const modalCaption = document.getElementById('modalCaption');
 
     let currentIndex = 0;
-    let photosOff = true;
-    const photoToggle = document.getElementById('photoToggle');
 
     function render(list) {
       gallery.innerHTML = '';
@@ -234,7 +215,7 @@
         card.innerHTML = `
           <div class="thumb">
             <span class="number">FILE_${String(originalIndex + 1).padStart(2, '0')}</span>
-            <img src="${file}" alt="${file}" loading="lazy">
+            ${PHOTOS_ON ? `<img src="${file}" alt="${file}" loading="lazy">` : ''}
             <span class="zoom">↗</span>
           </div>
           <div class="item-info">
@@ -242,12 +223,15 @@
             <span class="file-type">${file.split(".").pop().toUpperCase()} / IMAGE</span>
           </div>`;
 
-        card.addEventListener('click', () => openModal(originalIndex));
-
-        card.querySelector('img').addEventListener('error', event => {
-          event.currentTarget.style.opacity = '.15';
-          event.currentTarget.alt = 'Nie znaleziono pliku ' + file;
-        });
+        if (PHOTOS_ON) {
+          card.addEventListener('click', () => openModal(originalIndex));
+          card.querySelector('img').addEventListener('error', event => {
+            event.currentTarget.style.opacity = '.15';
+            event.currentTarget.alt = 'Nie znaleziono pliku ' + file;
+          });
+        } else {
+          card.style.cursor = 'default';
+        }
 
         gallery.appendChild(card);
       });
@@ -282,14 +266,6 @@
       updateModal();
     }
 
-    photoToggle.addEventListener('click', () => {
-      photosOff = !photosOff;
-      document.body.classList.toggle('photos-off', photosOff);
-      photoToggle.textContent = photosOff ? 'ZDJĘCIA: OFF' : 'ZDJĘCIA: ON';
-      photoToggle.classList.toggle('is-off', photosOff);
-      photoToggle.setAttribute('aria-pressed', String(photosOff));
-    });
-
     search.addEventListener('input', () => {
       const term = search.value.trim().toLowerCase();
       render(files.filter(file => file.toLowerCase().includes(term)));
@@ -310,6 +286,7 @@
       if (event.key === 'ArrowRight') move(1);
     });
 
+    if (!PHOTOS_ON) modal.remove();
     render(files);
   </script>
 </body>
