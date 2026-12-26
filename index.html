@@ -387,15 +387,6 @@ body {
     font-size: 9px;
 }
 
-.tv-video-background {
-    display: none;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-}
 
 .tv-media,
 .tv-video {
@@ -417,12 +408,9 @@ body {
     object-fit: fill;
 }
 
-.tv-video-background.active {
-    display: block;
-}
-
 .tv-video {
     z-index: 2;
+    object-fit: fill;
 }
 
 .tv-bottom {
@@ -868,8 +856,6 @@ body {
                         <p>prosimy nie regulować odbiorników</p>
                     </div>
 
-                    <img id="tvVideoBackground" class="tv-video-background" src="gif3.gif" alt="">
-
                     <img id="tvGif" class="tv-media" src="" alt="Transmisja">
 
                     <video
@@ -1059,7 +1045,6 @@ body {
 const tvStandby = document.getElementById("tvStandby");
 const tvGif = document.getElementById("tvGif");
 const tvVideo = document.getElementById("tvVideo");
-const tvVideoBackground = document.getElementById("tvVideoBackground");
 const tvChannel = document.getElementById("tvChannel");
 
 const tvSequence = [
@@ -1084,7 +1069,6 @@ function changeTVChannel() {
     tvStandby.style.display = "none";
     tvGif.classList.remove("active", "wide");
     tvVideo.classList.remove("active");
-    tvVideoBackground.classList.remove("active");
 
     if (current === "standby") {
 
@@ -1092,7 +1076,6 @@ function changeTVChannel() {
 
     } else if (current === "video") {
 
-        tvVideoBackground.classList.add("active");
         tvVideo.classList.add("active");
 
         tvVideo.play().catch(error => {
