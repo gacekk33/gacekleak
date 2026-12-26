@@ -4,160 +4,442 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LOSTMEDIA</title>
+<title>Lost Media — Ośrodek Terapii</title>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Georgia&display=swap');
 
 * {
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
 }
 
 body {
-    min-height: 100vh;
-    background: #080808;
-    color: #fff;
-    font-family: 'Space Grotesk', sans-serif;
-    overflow-x: hidden;
+    background: #080807;
+    color: #ddd;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
 }
 
-.background {
-    position: fixed;
-    inset: 0;
-    background: url("gif1.gif") center center / cover no-repeat;
-    z-index: -2;
+a {
+    color: inherit;
 }
 
-.background::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: rgba(0,0,0,.78);
+/* GÓRNY PASEK */
+
+.top {
+    height: 100px;
+    background: #d0cbbb;
+    color: #111;
+    border-bottom: 4px solid #596344;
 }
 
-.wrapper {
-    width: 100%;
-    min-height: 100vh;
+.top-inner {
+    max-width: 1250px;
+    height: 100%;
+    margin: auto;
     display: flex;
-    flex-direction: column;
     align-items: center;
-    padding: 55px 20px;
+    padding: 10px 20px;
+    gap: 30px;
 }
 
 .logo {
-    width: min(320px, 80%);
-    max-height: 150px;
+    width: 90px;
+    height: 75px;
     object-fit: contain;
-    margin-bottom: 30px;
 }
 
-.panel {
-    width: 100%;
-    max-width: 680px;
-    min-height: 650px;
-    background: rgba(12,12,12,.94);
-    border: 1px solid #292929;
-    padding: 30px;
-    box-shadow: 0 15px 70px rgba(0,0,0,.5);
-}
-
-.navigation {
+.nav {
     display: flex;
-    justify-content: center;
-    gap: 30px;
-    border-bottom: 1px solid #292929;
-    padding-bottom: 22px;
-    margin-bottom: 35px;
+    gap: 22px;
     flex-wrap: wrap;
+    align-items: center;
 }
 
-.navigation a {
-    color: #999;
-    font-family: 'Space Mono', monospace;
-    font-size: 12px;
-    text-decoration: none;
-    letter-spacing: 2px;
-    transition: .2s;
+.nav a {
+    color: #111;
+    font-family: Georgia, serif;
+    font-size: 15px;
+    text-decoration: underline;
 }
 
-.navigation a:hover {
-    color: #e23b3b;
+.nav a:hover {
+    color: #9e2424;
 }
 
-.header {
+.stars {
+    height: 28px;
+    background: #596344;
     text-align: center;
-    margin-bottom: 45px;
+    color: #ddd;
+    letter-spacing: 9px;
+    padding-top: 5px;
 }
 
-.header h1 {
-    font-size: 38px;
-    font-weight: 800;
-    letter-spacing: 5px;
+/* GŁÓWNY UKŁAD */
+
+.container {
+    max-width: 1250px;
+    margin: auto;
+    padding: 30px 20px;
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr) 200px;
+    gap: 32px;
+    align-items: start;
 }
 
-.header p {
-    margin-top: 10px;
-    color: #777;
+.column {
+    min-width: 0;
+}
+
+.section {
+    margin-bottom: 24px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #48483d;
+}
+
+.section-title {
+    color: #aaa995;
     font-family: 'Space Mono', monospace;
-    font-size: 11px;
-    letter-spacing: 2px;
-}
-
-.empty {
-    border: 1px dashed #333;
-    padding: 65px 20px;
-    text-align: center;
-    margin-top: 25px;
-}
-
-.empty h2 {
-    font-size: 17px;
-    letter-spacing: 2px;
-    margin-bottom: 12px;
-}
-
-.empty p {
     font-size: 13px;
-    color: #777;
+    letter-spacing: 3px;
+    margin-bottom: 17px;
+}
+
+.section-title img {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+    vertical-align: middle;
+    margin-right: 8px;
+}
+
+/* LEWA KOLUMNA */
+
+.about-image {
+    width: 100%;
+    height: 145px;
+    object-fit: cover;
+    border: 4px solid #c9c4b1;
+    transform: rotate(-2deg);
+    margin-bottom: 18px;
+}
+
+.about-text {
+    line-height: 1.8;
+    font-size: 13px;
+    color: #ddd;
+}
+
+.guestbook {
+    border: 1px solid #625e4e;
+    padding: 12px;
+    text-align: center;
     line-height: 1.7;
 }
 
-.status {
-    margin-top: 35px;
-    text-align: center;
-    color: #555;
-    font-family: 'Space Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 2px;
+.guestbook-heading {
+    background: #8d2921;
+    color: #eee;
+    padding: 7px;
+    font-family: Georgia, serif;
+    font-weight: bold;
+    margin-bottom: 8px;
 }
 
-.footer {
-    text-align: center;
-    margin-top: 30px;
-    color: #555;
+.guestbook p {
+    color: #ccc;
+    font-size: 11px;
+}
+
+.guestbook small {
+    display: block;
+    margin-top: 15px;
+    color: #777;
+}
+
+.guestbook a {
+    display: inline-block;
+    margin-top: 15px;
+    background: #c9c4b1;
+    color: #111;
+    padding: 5px 12px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+/* ŚRODEK — WPISY */
+
+.post {
+    background: #ded9c8;
+    color: #171717;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 12px rgba(0,0,0,.5);
+    font-family: Georgia, serif;
+}
+
+.post-header {
+    background: #25251f;
+    color: #eee;
+    padding: 8px 11px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
     font-family: 'Space Mono', monospace;
-    font-size: 10px;
+    font-size: 11px;
     letter-spacing: 1px;
 }
 
-@media(max-width: 600px) {
-    .wrapper {
-        padding: 35px 12px;
+.post-date {
+    color: #aaa995;
+    font-size: 9px;
+    white-space: nowrap;
+}
+
+.post-content {
+    padding: 13px;
+    line-height: 1.48;
+    font-size: 13px;
+}
+
+.post-content p {
+    margin-bottom: 10px;
+}
+
+.post-content ul {
+    list-style: none;
+    margin: 10px 0;
+}
+
+.post-content li {
+    padding: 5px 0;
+    border-bottom: 1px dotted #aaa18e;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.post-content li a {
+    color: #8d3933;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+}
+
+.signature {
+    text-align: right;
+    font-style: italic;
+    margin-top: 12px;
+}
+
+.separator {
+    width: 100%;
+    height: 35px;
+    margin: 15px 0 25px;
+    object-fit: fill;
+}
+
+/* OPINIE */
+
+.reviews {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.review {
+    background: #d8d2c0;
+    color: #222;
+    padding: 12px 8px;
+    text-align: center;
+    min-width: 0;
+    font-family: Georgia, serif;
+}
+
+.review img {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto 8px;
+}
+
+.review strong {
+    display: block;
+    font-size: 12px;
+    margin-bottom: 7px;
+}
+
+.review p {
+    font-size: 11px;
+    line-height: 1.4;
+    font-style: italic;
+}
+
+/* PRAWA KOLUMNA */
+
+.disk {
+    margin-bottom: 13px;
+}
+
+.disk-name {
+    font-size: 11px;
+    margin-bottom: 5px;
+    color: #ddd;
+}
+
+.disk-line {
+    height: 9px;
+    background: repeating-linear-gradient(
+        90deg,
+        #252525 0px,
+        #252525 4px,
+        #111 4px,
+        #111 6px
+    );
+    overflow: hidden;
+}
+
+.disk-fill {
+    height: 100%;
+    background: repeating-linear-gradient(
+        90deg,
+        #20e83c 0px,
+        #20e83c 4px,
+        #087e18 4px,
+        #087e18 6px
+    );
+}
+
+.disk-fill.red {
+    background: repeating-linear-gradient(
+        90deg,
+        #ff2929 0px,
+        #ff2929 4px,
+        #9b1111 4px,
+        #9b1111 6px
+    );
+}
+
+.disk-percent {
+    float: right;
+    color: #aaa995;
+    font-size: 10px;
+}
+
+.ad {
+    background: #090078;
+    border: 2px dashed #e6d400;
+    padding: 14px 8px;
+    margin: 20px 0;
+    text-align: center;
+    color: white;
+}
+
+.ad .wow {
+    font-size: 27px;
+    color: #ffec00;
+    font-weight: bold;
+    text-shadow: 2px 2px #d00;
+    margin-bottom: 10px;
+}
+
+.ad h2 {
+    color: #ff3333;
+    font-size: 25px;
+    margin: 10px 0;
+}
+
+.ad p {
+    line-height: 1.5;
+    font-size: 12px;
+}
+
+.ad button {
+    margin-top: 10px;
+    padding: 3px 20px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.news-item {
+    margin-bottom: 15px;
+    line-height: 1.6;
+    font-size: 11px;
+    color: #ccc;
+}
+
+.news-item strong {
+    color: #ddd;
+    font-family: 'Space Mono', monospace;
+}
+
+/* STOPKA */
+
+.footer {
+    max-width: 1250px;
+    margin: 20px auto;
+    padding: 20px;
+    border-top: 1px solid #48483d;
+    color: #777;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    text-align: center;
+}
+
+/* TELEFONY */
+
+@media(max-width: 850px) {
+    .container {
+        grid-template-columns: 1fr 1fr;
     }
 
-    .panel {
-        padding: 22px 17px;
-        min-height: 600px;
+    .middle {
+        grid-column: 1 / -1;
+        grid-row: 1;
+    }
+}
+
+@media(max-width: 550px) {
+    .top {
+        height: auto;
     }
 
-    .header h1 {
-        font-size: 29px;
+    .top-inner {
+        flex-direction: column;
+        gap: 10px;
+        padding: 12px;
     }
 
-    .navigation {
-        gap: 18px;
+    .logo {
+        height: 60px;
+    }
+
+    .nav {
+        justify-content: center;
+        gap: 13px;
+    }
+
+    .nav a {
+        font-size: 13px;
+    }
+
+    .container {
+        grid-template-columns: 1fr;
+        padding: 20px 14px;
+        gap: 15px;
+    }
+
+    .middle {
+        grid-column: auto;
+        grid-row: auto;
+    }
+
+    .reviews {
+        grid-template-columns: repeat(3, 1fr);
     }
 }
 </style>
@@ -165,44 +447,307 @@ body {
 
 <body>
 
-<div class="background"></div>
+<!-- GÓRNY PASEK -->
 
-<div class="wrapper">
+<header class="top">
+    <div class="top-inner">
 
-    <img src="gif2.gif" alt="LOSTMEDIA" class="logo">
+        <img src="gif2.gif" class="logo" alt="Lost Media">
 
-    <main class="panel">
-
-        <nav class="navigation">
-            <a href="#">O NAS</a>
-            <a href="#">START</a>
-            <a href="archive/">ARCHIWUM</a>
+        <nav class="nav">
+            <a href="#">start</a>
+            <a href="#about">o nas</a>
+            <a href="#">oferta</a>
+            <a href="#reviews">opinie</a>
+            <a href="archive/">archiwum</a>
+            <a href="#">forum 🆕</a>
         </nav>
 
-        <header class="header">
-            <h1>LOSTMEDIA</h1>
-            <p>THE INTERNET ARCHIVE PROJECT</p>
-        </header>
+    </div>
+</header>
 
-        <section class="empty">
-            <h2>BRAK WPISÓW</h2>
-            <p>
-                Aktualnie nie ma żadnych opublikowanych wpisów.<br>
-                Sprawdź ponownie później.
+<div class="stars">✦ ✦ ✦ ✦ ✦ ✦ ✦</div>
+
+<main class="container">
+
+    <!-- LEWA KOLUMNA -->
+
+    <aside class="column">
+
+        <section class="section" id="about">
+
+            <div class="section-title">❔ o firmie</div>
+
+            <img src="firm1.png" class="about-image" alt="Ośrodek Lost Media">
+
+            <p class="about-text">
+                Lost Media to klinika specjalizująca się w nowoczesnej
+                terapii wspomnień i emocji. od ponad 20 lat pomagamy
+                pacjentom odzyskać spokój. profesjonalnie, bezpiecznie,
+                dyskretnie.
             </p>
+
         </section>
 
-        <div class="status">
-            SYSTEM ONLINE
+        <section class="section">
+
+            <div class="section-title">📕 księga gości</div>
+
+            <div class="guestbook">
+                <div class="guestbook-heading">
+                    KSIĘGA GOŚCI ZAMKNIĘTA
+                </div>
+
+                <p>
+                    decyzją zarządu, w związku z incydentem z dnia
+                    11.12.2026, dodawanie wpisów zostało wyłączone.
+                </p>
+
+                <small>
+                    dotychczasowe wpisy zostały zabezpieczone.
+                </small>
+
+                <a href="#">dyskusje przeniesiono na forum »</a>
+            </div>
+
+        </section>
+
+        <section class="section" id="reviews">
+
+            <div class="section-title">
+                <img src="buzka1.gif" alt=""> opinie pacjentów
+            </div>
+
+            <div class="reviews">
+
+                <div class="review">
+                    <img src="men1.png" alt="">
+                    <strong>Michał R.</strong>
+                    <p>„nigdy nie czułem się lepiej.”</p>
+                </div>
+
+                <div class="review">
+                    <img src="women1.png" alt="">
+                    <strong>Katarzyna K.</strong>
+                    <p>„nigdy nie czułam się lepiej.”</p>
+                </div>
+
+                <div class="review">
+                    <img src="men1.png" alt="">
+                    <strong>Marek W.</strong>
+                    <p>„nigdy nie czułem się lepiej.”</p>
+                </div>
+
+            </div>
+
+        </section>
+
+    </aside>
+
+
+    <!-- ŚRODKOWA KOLUMNA -->
+
+    <section class="column middle">
+
+        <article class="post">
+
+            <header class="post-header">
+                <strong>komunikat zarządu</strong>
+                <span class="post-date">11.12.2026</span>
+            </header>
+
+            <div class="post-content">
+
+                <p>
+                    W ostatnich dniach w sieci zaczęły krążyć
+                    nieautoryzowane nagrania określane jako
+                    <strong>„LOST MEDIA”</strong>, rzekomo pochodzące
+                    z zasobów naszego Ośrodka.
+                </p>
+
+                <p>
+                    Informujemy, że materiały te zostały zmanipulowane
+                    i nie przedstawiają rzeczywistego przebiegu terapii.
+                    Ich odtwarzanie, kopiowanie i udostępnianie stanowi
+                    naruszenie praw pacjentów.
+                </p>
+
+                <p>
+                    Nielegalne kopie wykryto w następujących serwisach:
+                </p>
+
+                <ul>
+                    <li>
+                        spotify
+                        <a href="https://open.spotify.com/album/75RssKh5YwmTkNsgpnqZb2" target="_blank" rel="noopener">[zgłoś naruszenie]</a>
+                    </li>
+
+                    <li>
+                        apple music
+                        <a href="https://music.apple.com/pl/album/6845812459" target="_blank" rel="noopener">[zgłoś naruszenie]</a>
+                    </li>
+
+                    <li>
+                        tidal
+                        <a href="https://tidal.com/album/586907644" target="_blank" rel="noopener">[zgłoś naruszenie]</a>
+                    </li>
+                </ul>
+
+                <p>
+                    Pacjentów, którzy zetknęli się z materiałami,
+                    prosimy o pilne zgłoszenie się na sesję korygującą.
+                </p>
+
+                <div class="signature">— Zarząd</div>
+
+            </div>
+
+        </article>
+
+
+        <div class="section-title" style="text-align:center;">
+            ✧ ━━━━━━━ ✧ ━━━━━━━ ✧
         </div>
 
-    </main>
 
-    <footer class="footer">
-        © LOSTMEDIA — ALL RIGHTS RESERVED
-    </footer>
+        <article class="post">
 
-</div>
+            <header class="post-header">
+                <strong>komunikat informacyjny</strong>
+                <span class="post-date">11.12.2026</span>
+            </header>
+
+            <div class="post-content">
+                <p>
+                    W związku z incydentem zapisy na terapię zostają
+                    wstrzymane do odwołania.
+                </p>
+                <div class="signature">— Zarząd</div>
+            </div>
+
+        </article>
+
+
+        <article class="post">
+
+            <header class="post-header">
+                <strong>nowości w ośrodku</strong>
+                <span class="post-date">05.12.2026</span>
+            </header>
+
+            <div class="post-content">
+                <p>
+                    Dodaliśmy forum dyskusyjne dla naszych pacjentów.
+                </p>
+                <div class="signature">— Administracja</div>
+            </div>
+
+        </article>
+
+    </section>
+
+
+    <!-- PRAWA KOLUMNA -->
+
+    <aside class="column">
+
+        <section class="section">
+
+            <div class="section-title">status dysków</div>
+
+            <div class="disk">
+                <span class="disk-name">Dysk wspomnienia (C:)</span>
+                <span class="disk-percent">70%</span>
+                <div class="disk-line">
+                    <div class="disk-fill" style="width:70%"></div>
+                </div>
+            </div>
+
+            <div class="disk">
+                <span class="disk-name">Dysk emocje (D:)</span>
+                <span class="disk-percent">100%</span>
+                <div class="disk-line">
+                    <div class="disk-fill red" style="width:100%"></div>
+                </div>
+            </div>
+
+            <div class="disk">
+                <span class="disk-name">Dysk podświadomość (E:)</span>
+                <span class="disk-percent">85%</span>
+                <div class="disk-line">
+                    <div class="disk-fill red" style="width:85%"></div>
+                </div>
+            </div>
+
+            <div class="disk">
+                <span class="disk-name">Dysk backup (H:)</span>
+                <span class="disk-percent">15%</span>
+                <div class="disk-line">
+                    <div class="disk-fill" style="width:15%"></div>
+                </div>
+            </div>
+
+        </section>
+
+
+        <section class="section">
+
+            <div class="ad">
+                <div class="wow">WOW!</div>
+                <p>
+                    GRATULACJE użytkowniku!<br>
+                    Zostałeś wybrany jako dzisiejszy zwycięzca darmowego pakietu!
+                </p>
+                <h2>15 GB!!!</h2>
+                <p>
+                    Kliknij OK, aby odebrać nagrodę zanim zdobędzie ją ktoś inny!
+                </p>
+                <button onclick="alert('Wystąpił błąd połączenia z serwerem.')">OK</button>
+            </div>
+
+            <div class="ad">
+                <p style="color:#ffff00;font-weight:bold;">czy wiesz, że...</p>
+                <div style="font-size:35px;margin:12px;">💾</div>
+                <p>
+                    u nas 2 gb na emocje dostajesz
+                </p>
+                <h2>GRATIS?!</h2>
+                <div style="color:#ffeb00;font-weight:bold;">★ HOT ★</div>
+            </div>
+
+        </section>
+
+
+        <section class="section">
+
+            <div class="section-title">aktualności</div>
+
+            <div class="news-item">
+                <strong>11.12.2026</strong><br>
+                W związku z incydentem zapisy na terapię zostają wstrzymane do odwołania.
+            </div>
+
+            <div class="news-item">
+                <strong>05.12.2026</strong><br>
+                Dodaliśmy forum dyskusyjne dla naszych pacjentów.
+            </div>
+
+            <div class="news-item">
+                <strong>09.11.2026</strong><br>
+                Poprawiliśmy błędy w naszym wirtualnym spacerze. Poprawiona wersja już dostępna.
+            </div>
+
+        </section>
+
+    </aside>
+
+</main>
+
+<footer class="footer">
+    LOST MEDIA © 2026 — WSZELKIE PRAWA ZASTRZEŻONE
+    <br><br>
+    SYSTEM OŚRODKA • WERSJA 1.0
+</footer>
 
 </body>
 </html>
