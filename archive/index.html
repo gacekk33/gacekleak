@@ -316,7 +316,7 @@ a {
 
     <section class="toolbar">
         <h2>ALL MATERIALS</h2>
-        <div class="counter" id="counter">21 FILES</div>
+        <div class="counter" id="counter">PHOTOS DISABLED</div>
     </section>
 
     <input
@@ -359,6 +359,18 @@ a {
 </div>
 
 <script>
+
+/* ==================================
+   PHOTO DISPLAY SWITCH
+   true  = SHOW PHOTOS
+   false = HIDE PHOTOS
+================================== */
+
+const PHOTOS_ON = false;
+
+
+/* PHOTO FILES */
+
 const files = [
     "Messenger_creation_6D0C4F9A-FD98-46E8-B016-F217E687B803.jpeg",
     "Messenger_creation_63D0AD50-4187-446D-9D4E-0E626AB8E7C5.jpeg",
@@ -397,10 +409,22 @@ const modalCounter = document.getElementById("modalCounter");
 let visibleFiles = [...files];
 let currentIndex = 0;
 
+
+/* RENDER GALLERY */
+
 function renderGallery() {
+
     gallery.innerHTML = "";
 
+    // PHOTOS DISABLED
+    if (!PHOTOS_ON) {
+        counter.textContent = "PHOTOS DISABLED";
+        noResults.style.display = "none";
+        return;
+    }
+
     visibleFiles.forEach((file, index) => {
+
         const originalIndex = files.indexOf(file);
 
         const item = document.createElement("div");
@@ -427,41 +451,54 @@ function renderGallery() {
         });
 
         gallery.appendChild(item);
+
     });
 
     counter.textContent = visibleFiles.length + " FILES";
     noResults.style.display = visibleFiles.length ? "none" : "block";
 }
 
+
+/* MODAL */
+
 function openModal(file) {
+
+    if (!PHOTOS_ON) return;
+
     currentIndex = visibleFiles.indexOf(file);
     updateModal();
+
     modal.classList.add("active");
     document.body.style.overflow = "hidden";
 }
 
 function updateModal() {
+
     const file = visibleFiles[currentIndex];
 
     modalImage.src = imagePath(file);
+
     modalCounter.textContent =
         "FILE " + (currentIndex + 1) + " / " + visibleFiles.length;
 }
 
 function closeModal() {
+
     modal.classList.remove("active");
     document.body.style.overflow = "";
 }
 
 function nextImage() {
-    if (!visibleFiles.length) return;
+
+    if (!visibleFiles.length || !PHOTOS_ON) return;
 
     currentIndex = (currentIndex + 1) % visibleFiles.length;
     updateModal();
 }
 
 function prevImage() {
-    if (!visibleFiles.length) return;
+
+    if (!visibleFiles.length || !PHOTOS_ON) return;
 
     currentIndex =
         (currentIndex - 1 + visibleFiles.length) % visibleFiles.length;
@@ -469,7 +506,11 @@ function prevImage() {
     updateModal();
 }
 
+
+/* SEARCH */
+
 search.addEventListener("input", () => {
+
     const query = search.value.toLowerCase().trim();
 
     visibleFiles = files.filter(file =>
@@ -479,23 +520,37 @@ search.addEventListener("input", () => {
     renderGallery();
 });
 
+
+/* BUTTONS */
+
 document.getElementById("close").addEventListener("click", closeModal);
 document.getElementById("next").addEventListener("click", nextImage);
 document.getElementById("prev").addEventListener("click", prevImage);
 
 modal.addEventListener("click", event => {
+
     if (event.target === modal) closeModal();
+
 });
 
+
+/* KEYBOARD */
+
 document.addEventListener("keydown", event => {
+
     if (!modal.classList.contains("active")) return;
 
     if (event.key === "Escape") closeModal();
     if (event.key === "ArrowRight") nextImage();
     if (event.key === "ArrowLeft") prevImage();
+
 });
 
+
+/* INITIALIZE */
+
 renderGallery();
+
 </script>
 
 </body>
