@@ -214,7 +214,7 @@ body {
     flex-wrap: wrap;
 }
 
-.post-content li a {
+.post-content li .report-label {
     color: #8d3933;
     font-family: 'Space Mono', monospace;
     font-size: 10px;
@@ -387,6 +387,16 @@ body {
     font-size: 9px;
 }
 
+.tv-video-background {
+    display: none;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+}
+
 .tv-media,
 .tv-video {
     display: none;
@@ -395,12 +405,24 @@ body {
     object-fit: contain;
     position: absolute;
     inset: 0;
-    background: #000;
+    background: transparent;
 }
 
 .tv-media.active,
 .tv-video.active {
     display: block;
+}
+
+.tv-media.wide {
+    object-fit: fill;
+}
+
+.tv-video-background.active {
+    display: block;
+}
+
+.tv-video {
+    z-index: 2;
 }
 
 .tv-bottom {
@@ -805,15 +827,15 @@ body {
             <ul>
                 <li>
                     spotify
-                    <a href="https://open.spotify.com/album/75RssKh5YwmTkNsgpnqZb2" target="_blank" rel="noopener">[zgłoś naruszenie]</a>
+                    <span class="report-label">[zgłoś naruszenie]</span>
                 </li>
                 <li>
                     apple music
-                    <a href="https://music.apple.com/pl/album/6845812459" target="_blank" rel="noopener">[zgłoś naruszenie]</a>
+                    <span class="report-label">[zgłoś naruszenie]</span>
                 </li>
                 <li>
                     tidal
-                    <a href="https://tidal.com/album/586907644" target="_blank" rel="noopener">[zgłoś naruszenie]</a>
+                    <span class="report-label">[zgłoś naruszenie]</span>
                 </li>
             </ul>
 
@@ -845,6 +867,8 @@ body {
                         <div class="tv-warning">KOMUNIKAT SPECJALNY</div>
                         <p>prosimy nie regulować odbiorników</p>
                     </div>
+
+                    <img id="tvVideoBackground" class="tv-video-background" src="gif3.gif" alt="">
 
                     <img id="tvGif" class="tv-media" src="" alt="Transmisja">
 
@@ -1035,6 +1059,7 @@ body {
 const tvStandby = document.getElementById("tvStandby");
 const tvGif = document.getElementById("tvGif");
 const tvVideo = document.getElementById("tvVideo");
+const tvVideoBackground = document.getElementById("tvVideoBackground");
 const tvChannel = document.getElementById("tvChannel");
 
 const tvSequence = [
@@ -1057,8 +1082,9 @@ function changeTVChannel() {
     tvVideo.currentTime = 0;
 
     tvStandby.style.display = "none";
-    tvGif.classList.remove("active");
+    tvGif.classList.remove("active", "wide");
     tvVideo.classList.remove("active");
+    tvVideoBackground.classList.remove("active");
 
     if (current === "standby") {
 
@@ -1066,6 +1092,7 @@ function changeTVChannel() {
 
     } else if (current === "video") {
 
+        tvVideoBackground.classList.add("active");
         tvVideo.classList.add("active");
 
         tvVideo.play().catch(error => {
@@ -1076,6 +1103,10 @@ function changeTVChannel() {
 
         tvGif.src = current;
         tvGif.classList.add("active");
+
+        if (current === "gif1.gif" || current === "gif4.gif") {
+            tvGif.classList.add("wide");
+        }
 
     }
 
