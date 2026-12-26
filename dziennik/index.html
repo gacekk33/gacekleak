@@ -16,8 +16,7 @@
 body {
     margin: 0;
     min-height: 100vh;
-    background:
-        radial-gradient(ellipse at center, #20252b 0%, #101216 65%, #08090b 100%);
+    background: radial-gradient(ellipse at center, #20252b 0%, #101216 65%, #08090b 100%);
     color: #d0d0c8;
     font-family: 'Space Mono', monospace;
 }
@@ -89,7 +88,7 @@ h1 {
     align-items: start;
 }
 
-/* BOOK */
+/* DZIENNIK */
 
 .book-area {
     text-align: center;
@@ -114,8 +113,7 @@ h1 {
     position: absolute;
     inset: 0;
     border-radius: 5px 13px 13px 5px;
-    background:
-        linear-gradient(90deg, #101e38 0%, #1d3763 8%, #24477b 45%, #19345d 100%);
+    background: linear-gradient(90deg, #101e38 0%, #1d3763 8%, #24477b 45%, #19345d 100%);
     border: 1px solid #49648d;
     box-shadow:
         inset 5px 0 8px #080f1c,
@@ -189,7 +187,7 @@ h1 {
     letter-spacing: 2px;
 }
 
-/* AUDIO */
+/* NAGRANIA */
 
 .audio-area {
     padding-top: 10px;
@@ -231,7 +229,7 @@ audio {
     line-height: 1.8;
 }
 
-/* JOURNAL OPEN */
+/* OTWARTY DZIENNIK */
 
 .journal {
     display: none;
@@ -244,8 +242,14 @@ audio {
 }
 
 @keyframes appear {
-    from { opacity: 0; transform: translateY(12px); }
-    to { opacity: 1; transform: translateY(0); }
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 .journal-paper {
@@ -331,6 +335,8 @@ footer {
     letter-spacing: 2px;
 }
 
+/* TELEFONY */
+
 @media(max-width: 750px) {
     .layout {
         grid-template-columns: 1fr;
@@ -367,46 +373,70 @@ footer {
 <main>
 
     <div class="topline">ARCHIWUM PACJENTÓW / DOKUMENTACJA</div>
+
     <h1>DZIENNIK PACJENTA</h1>
+
     <div class="subtitle">
         Dokumentacja prywatna — dostęp ograniczony.
     </div>
 
     <div class="layout" id="mainLayout">
 
+        <!-- KSIĄŻKA -->
+
         <div class="book-area">
+
             <div class="book" onclick="openJournal()">
+
                 <div class="book-cover">
+
                     <div class="book-symbol">✳</div>
+
                     <div class="book-title">
                         PATIENT-012<br>
                         DZIENNIK
                     </div>
+
                     <div class="book-small">LOSTMEDIA CLINIC</div>
+
                     <div class="book-id">P-012 / 2004</div>
+
                 </div>
+
             </div>
 
             <div class="book-hint">
                 KLIKNIJ, ABY OTWORZYĆ DZIENNIK
             </div>
+
         </div>
 
-        <div class="audio-area">
-            <div class="section-title">ZAREJESTROWANE NAGRANIA</div>
+        <!-- ODTWARZACZE -->
 
-            <div class="audio-file">
-                <div class="file-name">010101.mp3</div>
-                <audio controls preload="none">
-                    <source src="010101.mp3" type="audio/mpeg">
-                </audio>
+        <div class="audio-area">
+
+            <div class="section-title">
+                ZAREJESTROWANE NAGRANIA
             </div>
 
             <div class="audio-file">
-                <div class="file-name">0101.mp3</div>
+
+                <div class="file-name">010101.mp3</div>
+
                 <audio controls preload="none">
-                    <source src="0101.mp3" type="audio/mpeg">
+                    <source src="../010101.mp3" type="audio/mpeg">
                 </audio>
+
+            </div>
+
+            <div class="audio-file">
+
+                <div class="file-name">0101.mp3</div>
+
+                <audio controls preload="none">
+                    <source src="../0101.mp3" type="audio/mpeg">
+                </audio>
+
             </div>
 
             <div class="audio-note">
@@ -414,9 +444,12 @@ footer {
                 DATY UTWORZENIA NIEZNANE.<br>
                 STATUS: ODCZYT MOŻLIWY.
             </div>
+
         </div>
 
     </div>
+
+    <!-- ZAWARTOŚĆ DZIENNIKA -->
 
     <div class="journal" id="journal">
 
@@ -427,17 +460,22 @@ footer {
             </div>
 
             <div class="entry">
+
                 <div class="entry-date">03.04.2004</div>
+
                 <p>
                     Powiedzieli, że to normalne. Że po kilku sesjach
                     będę mógł przypomnieć sobie wszystko bez bólu.
                     Nie wiem, dlaczego wszyscy tutaj tak często się
                     uśmiechają. Nawet kiedy nie ma ku temu powodu.
                 </p>
+
             </div>
 
             <div class="entry">
+
                 <div class="entry-date">07.04.2004</div>
+
                 <p>
                     Dzisiaj znowu słyszałem ten sam głos.
                     Nie należał do żadnego z lekarzy.
@@ -445,10 +483,13 @@ footer {
                     się sesja. Powiedział moje imię.
                     Nie powiedziałem nikomu.
                 </p>
+
             </div>
 
             <div class="entry">
+
                 <div class="entry-date">11.04.2004</div>
+
                 <p>
                     Zapytali mnie, czy pamiętam pokój.
                     Powiedziałem, że nie.
@@ -456,20 +497,26 @@ footer {
                     Zapisali coś w dokumentacji.
                     Potem zapytali ponownie.
                 </p>
+
             </div>
 
             <div class="entry">
+
                 <div class="entry-date">14.04.2004</div>
+
                 <p>
                     W nocy obudziłem się z przekonaniem, że ktoś
                     stoi przy łóżku. Nie widziałem twarzy.
                     Pamiętam tylko niebieskie światło i dźwięk
                     przypominający przewijanie taśmy.
                 </p>
+
             </div>
 
             <div class="entry">
+
                 <div class="entry-date">18.04.2004</div>
+
                 <p>
                     Dzisiaj pokazali mi nagranie.
                     Na ekranie byłem ja, siedzący na tym samym krześle.
@@ -477,20 +524,26 @@ footer {
                     Na nagraniu mówiłem, żeby nie pozwolili im
                     rozpocząć kolejnej sesji.
                 </p>
+
             </div>
 
             <div class="entry">
+
                 <div class="entry-date">21.04.2004</div>
+
                 <p>
                     Zapytałem lekarza, ile razy już tu byłem.
                     Odpowiedział, że to moja trzecia wizyta.
                     Na mojej karcie widniało jednak coś innego.
                     <span class="redacted">████████████</span>
                 </p>
+
             </div>
 
             <div class="entry">
+
                 <div class="entry-date">DATA NIEUSTALONA</div>
+
                 <p>
                     Jeśli ktoś to czyta, proszę, nie odtwarzajcie
                     nagrań w tej kolejności.
@@ -502,6 +555,7 @@ footer {
                 <p class="last-line">
                     Oni twierdzą, że nigdy nie było tu pacjenta 012.
                 </p>
+
             </div>
 
         </div>
@@ -519,17 +573,27 @@ footer {
 </footer>
 
 <script>
+
 function openJournal() {
     document.getElementById("mainLayout").style.display = "none";
     document.getElementById("journal").classList.add("open");
-    window.scrollTo({ top: 0, behavior: "smooth" });
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
 }
 
 function closeJournal() {
     document.getElementById("journal").classList.remove("open");
     document.getElementById("mainLayout").style.display = "grid";
-    window.scrollTo({ top: 0, behavior: "smooth" });
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
 }
+
 </script>
 
 </body>
