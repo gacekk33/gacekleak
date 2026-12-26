@@ -1,0 +1,633 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LOSTMEDIA — CCTV SYSTEM</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+    margin:0;
+    background:#0b0e0b;
+    color:#bdc8b3;
+    font-family:"Courier New",monospace;
+    font-size:13px;
+}
+
+body:after{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:20;
+    background:repeating-linear-gradient(
+        transparent 0px,
+        rgba(0,0,0,.13) 1px,
+        transparent 3px
+    );
+}
+
+.container{
+    max-width:1200px;
+    margin:30px auto;
+    padding:15px;
+}
+
+header{
+    background:#171d16;
+    border:1px solid #46513e;
+    padding:20px;
+    margin-bottom:15px;
+}
+
+.logo{
+    color:#d5dfc9;
+    font-family:Georgia,serif;
+    font-size:34px;
+    letter-spacing:5px;
+}
+
+.subtitle{
+    color:#87947d;
+    font-size:11px;
+    letter-spacing:2px;
+    margin-top:7px;
+}
+
+.system{
+    border-top:1px solid #394332;
+    margin-top:15px;
+    padding-top:12px;
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:10px;
+    color:#85917c;
+    font-size:11px;
+}
+
+nav{
+    display:flex;
+    gap:22px;
+    flex-wrap:wrap;
+    padding:12px 5px;
+    border-bottom:1px solid #46513e;
+    margin-bottom:22px;
+}
+
+nav a{
+    color:#c9c4b1;
+    text-decoration:underline;
+}
+
+nav a:hover{color:#d34b4b}
+
+h2{
+    color:#d4dec9;
+    font-family:Georgia,serif;
+    font-size:23px;
+    font-weight:normal;
+    margin-bottom:7px;
+}
+
+.description{
+    color:#899582;
+    line-height:1.7;
+    margin-bottom:18px;
+}
+
+.statusbar{
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    flex-wrap:wrap;
+    background:#171d16;
+    border:1px solid #46513e;
+    padding:12px;
+    margin-bottom:15px;
+    font-size:11px;
+}
+
+.online{color:#a7c58e}
+.offline{color:#d17b70}
+
+.layout{
+    display:grid;
+    grid-template-columns:1fr 285px;
+    gap:15px;
+}
+
+.screen-box{
+    border:1px solid #46513e;
+    background:#171d16;
+    padding:12px;
+}
+
+.screen-top{
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:10px;
+    padding-bottom:12px;
+    color:#aab89d;
+    font-size:11px;
+}
+
+.screen{
+    height:440px;
+    position:relative;
+    overflow:hidden;
+    background:#080b08;
+    border:2px solid #343d30;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.scene{
+    position:absolute;
+    inset:0;
+    overflow:hidden;
+    background:
+        linear-gradient(180deg,#141b14,#080b08);
+}
+
+.scene:before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:repeating-linear-gradient(
+        0deg,
+        transparent 0px,
+        transparent 3px,
+        rgba(180,200,170,.08) 4px
+    );
+    z-index:4;
+    pointer-events:none;
+}
+
+.scene:after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:radial-gradient(ellipse,transparent 45%,rgba(0,0,0,.75));
+    z-index:5;
+}
+
+.scene-content{
+    position:absolute;
+    inset:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    color:#8da27d;
+    text-shadow:0 0 8px #8da27d;
+}
+
+.scene-icon{
+    font-size:70px;
+    opacity:.35;
+    margin-bottom:15px;
+}
+
+.scene-label{
+    font-size:13px;
+    letter-spacing:4px;
+    opacity:.8;
+}
+
+.camera-time{
+    position:absolute;
+    top:15px;
+    left:15px;
+    z-index:8;
+    color:#d5e0c8;
+    font-size:12px;
+    text-shadow:0 0 5px black;
+}
+
+.camera-name{
+    position:absolute;
+    top:15px;
+    right:15px;
+    z-index:8;
+    color:#d5e0c8;
+    font-size:12px;
+    text-shadow:0 0 5px black;
+}
+
+.rec{
+    position:absolute;
+    bottom:15px;
+    left:15px;
+    z-index:8;
+    color:#e06b60;
+    font-size:12px;
+    animation:blink 1s infinite;
+}
+
+@keyframes blink{
+    50%{opacity:.2}
+}
+
+.noise{
+    position:absolute;
+    inset:-50%;
+    z-index:6;
+    opacity:.10;
+    pointer-events:none;
+    background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.8'/%3E%3C/svg%3E");
+    animation:noise .2s steps(2) infinite;
+}
+
+@keyframes noise{
+    0%{transform:translate(0,0)}
+    25%{transform:translate(2%,-1%)}
+    50%{transform:translate(-1%,2%)}
+    75%{transform:translate(1%,1%)}
+}
+
+.signal{
+    display:none;
+    position:absolute;
+    inset:0;
+    z-index:10;
+    background:#080b08;
+    color:#c3cdb8;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    gap:12px;
+    letter-spacing:3px;
+    font-size:14px;
+}
+
+.signal small{
+    color:#8b9584;
+    font-size:10px;
+}
+
+.screen.lost .signal{display:flex}
+.screen.lost .scene{display:none}
+
+.controls{
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-top:12px;
+}
+
+button{
+    background:#20291d;
+    color:#c7d2bb;
+    border:1px solid #536449;
+    padding:10px 15px;
+    font-family:inherit;
+    font-size:11px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#34432b;
+}
+
+.camera-list{
+    background:#171d16;
+    border:1px solid #46513e;
+    padding:12px;
+}
+
+.camera-list h3{
+    color:#b5c3a6;
+    font-size:12px;
+    font-weight:normal;
+    margin:0 0 12px;
+    padding-bottom:10px;
+    border-bottom:1px solid #394332;
+}
+
+.camera{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:8px;
+    padding:12px 8px;
+    border-bottom:1px solid #303a2b;
+    cursor:pointer;
+    color:#aeb9a3;
+    font-size:11px;
+}
+
+.camera:hover,.camera.active{
+    background:#283223;
+    color:#dce7d0;
+}
+
+.camera-status{
+    font-size:9px;
+}
+
+.events{
+    margin-top:15px;
+    border:1px solid #46513e;
+    background:#171d16;
+    padding:15px;
+}
+
+.events h3{
+    font-weight:normal;
+    font-size:12px;
+    color:#b5c3a6;
+    margin:0 0 12px;
+}
+
+.event{
+    padding:10px 0;
+    border-top:1px solid #303a2b;
+    font-size:11px;
+    line-height:1.6;
+    color:#9ca992;
+}
+
+.event span{
+    color:#c5a36d;
+}
+
+.event.red span{color:#d27670}
+
+.footer{
+    margin-top:30px;
+    padding-top:15px;
+    border-top:1px solid #394332;
+    text-align:center;
+    color:#687460;
+    font-size:10px;
+    line-height:1.8;
+}
+
+@media(max-width:800px){
+    .layout{grid-template-columns:1fr}
+    .screen{height:320px}
+}
+
+@media(max-width:500px){
+    .container{padding:10px;margin:10px auto}
+    .logo{font-size:26px}
+    .screen{height:250px}
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+    <div class="logo">LOSTMEDIA</div>
+    <div class="subtitle">CENTRALNY SYSTEM MONITORINGU CCTV</div>
+    <div class="system">
+        <span>MODEL: LM-CCTV-04</span>
+        <span>SERVER: CCTV-01</span>
+        <span>POŁĄCZENIE: <span class="online">AKTYWNE</span></span>
+    </div>
+</header>
+
+<nav>
+    <a href="/">STRONA GŁÓWNA</a>
+    <a href="/archive/">ARCHIWUM</a>
+    <a href="/dziennik/">DZIENNIK</a>
+    <a href="/kartoteka/">KARTOTEKA</a>
+</nav>
+
+<h2>Monitoring obiektu</h2>
+
+<div class="description">
+    System nadzoru wizyjnego LOSTMEDIA. Wybierz kamerę z listy,
+    aby wyświetlić dostępny podgląd.
+</div>
+
+<div class="statusbar">
+    <span>SYSTEM CCTV: <span class="online">DZIAŁA</span></span>
+    <span>KAMERY: 6 ZAREJESTROWANYCH</span>
+    <span id="currentTime">--:--:--</span>
+</div>
+
+<div class="layout">
+
+<div>
+    <div class="screen-box">
+        <div class="screen-top">
+            <span id="screenTitle">CAM-01 / RECEPCJA</span>
+            <span id="recordStatus">ARCHIWUM: DOSTĘPNE</span>
+        </div>
+
+        <div class="screen" id="screen">
+            <div class="scene">
+                <div class="scene-content">
+                    <div class="scene-icon" id="sceneIcon">▦</div>
+                    <div class="scene-label" id="sceneLabel">RECEPCJA</div>
+                </div>
+            </div>
+
+            <div class="camera-time" id="cameraTime">12.12.2004 22:41:08</div>
+            <div class="camera-name" id="cameraName">CAM-01</div>
+            <div class="rec">● REC</div>
+            <div class="noise"></div>
+
+            <div class="signal" id="signal">
+                <div>SIGNAL LOST</div>
+                <small>NO VIDEO SIGNAL</small>
+                <small id="signalCode">CAM-00</small>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button onclick="previousCamera()">← POPRZEDNIA</button>
+            <button onclick="nextCamera()">NASTĘPNA →</button>
+        </div>
+    </div>
+
+    <div class="events">
+        <h3>OSTATNIE ZDARZENIA SYSTEMOWE</h3>
+
+        <div class="event">
+            <span>22:41:08</span> — CAM-01 — Zapisano materiał archiwalny.
+        </div>
+
+        <div class="event">
+            <span>22:43:51</span> — CAM-03 — Wykryto ruch w korytarzu.
+        </div>
+
+        <div class="event red">
+            <span>23:02:14</span> — CAM-04 — Nieprawidłowość w obrazie.
+        </div>
+
+        <div class="event red">
+            <span>23:02:15</span> — CAM-04 — Brak osoby w pomieszczeniu.
+        </div>
+
+        <div class="event">
+            <span>23:04:00</span> — SYSTEM — Zdarzenie oznaczone jako nieistotne.
+        </div>
+    </div>
+</div>
+
+<aside class="camera-list">
+    <h3>LISTA KAMER</h3>
+
+    <div class="camera active" onclick="selectCamera(0)">
+        <span>CAM-01 / RECEPCJA</span>
+        <span class="camera-status online">●</span>
+    </div>
+
+    <div class="camera" onclick="selectCamera(1)">
+        <span>CAM-02 / KORYTARZ A</span>
+        <span class="camera-status online">●</span>
+    </div>
+
+    <div class="camera" onclick="selectCamera(2)">
+        <span>CAM-03 / KORYTARZ B</span>
+        <span class="camera-status online">●</span>
+    </div>
+
+    <div class="camera" onclick="selectCamera(3)">
+        <span>CAM-04 / POKÓJ 012</span>
+        <span class="camera-status online">●</span>
+    </div>
+
+    <div class="camera" onclick="selectCamera(4)">
+        <span>CAM-05 / ARCHIWUM</span>
+        <span class="camera-status offline">●</span>
+    </div>
+
+    <div class="camera" onclick="selectCamera(5)">
+        <span>CAM-06 / PIWNICA</span>
+        <span class="camera-status offline">●</span>
+    </div>
+
+    <div style="margin-top:20px;color:#77836d;font-size:10px;line-height:1.8">
+        INFORMACJA:<br>
+        Nie wszystkie materiały są dostępne do odtworzenia.
+        <br><br>
+        UPRAWNIENIA: LEVEL 2
+    </div>
+</aside>
+
+</div>
+
+<div class="footer">
+    LOSTMEDIA SECURITY DEPARTMENT © 2004–2026<br>
+    SYSTEM MONITORINGU — DOSTĘP ZASTRZEŻONY<br>
+    WSZELKIE PRÓBY NIEAUTORYZOWANEGO DOSTĘPU SĄ REJESTROWANE
+</div>
+
+</div>
+
+<script>
+const cameras = [
+    {
+        id:"CAM-01",
+        name:"RECEPCJA",
+        icon:"▦",
+        label:"RECEPCJA",
+        time:"12.12.2004 22:41:08",
+        available:true,
+        record:"ARCHIWUM: DOSTĘPNE"
+    },
+    {
+        id:"CAM-02",
+        name:"KORYTARZ A",
+        icon:"▤",
+        label:"KORYTARZ A",
+        time:"12.12.2004 22:43:51",
+        available:true,
+        record:"ARCHIWUM: DOSTĘPNE"
+    },
+    {
+        id:"CAM-03",
+        name:"KORYTARZ B",
+        icon:"▥",
+        label:"KORYTARZ B",
+        time:"12.12.2004 22:48:22",
+        available:true,
+        record:"ARCHIWUM: DOSTĘPNE"
+    },
+    {
+        id:"CAM-04",
+        name:"POKÓJ 012",
+        icon:"▣",
+        label:"POKÓJ 012",
+        time:"12.12.2004 23:02:14",
+        available:true,
+        record:"ARCHIWUM: NIEZWERYFIKOWANE"
+    },
+    {
+        id:"CAM-05",
+        name:"ARCHIWUM",
+        icon:"▧",
+        label:"ARCHIWUM",
+        time:"BRAK DANYCH",
+        available:false,
+        record:"ARCHIWUM: USZKODZONE"
+    },
+    {
+        id:"CAM-06",
+        name:"PIWNICA",
+        icon:"▥",
+        label:"PIWNICA",
+        time:"BRAK DANYCH",
+        available:false,
+        record:"ARCHIWUM: NIEDOSTĘPNE"
+    }
+];
+
+let current = 0;
+
+function selectCamera(index){
+    current = index;
+    const cam = cameras[index];
+
+    document.getElementById("screenTitle").textContent =
+        cam.id + " / " + cam.name;
+
+    document.getElementById("cameraName").textContent = cam.id;
+    document.getElementById("cameraTime").textContent = cam.time;
+    document.getElementById("recordStatus").textContent = cam.record;
+    document.getElementById("sceneIcon").textContent = cam.icon;
+    document.getElementById("sceneLabel").textContent = cam.label;
+    document.getElementById("signalCode").textContent = cam.id;
+
+    document.getElementById("screen").classList.toggle(
+        "lost", !cam.available
+    );
+
+    document.querySelectorAll(".camera").forEach((el,i)=>{
+        el.classList.toggle("active",i===index);
+    });
+}
+
+function nextCamera(){
+    selectCamera((current+1)%cameras.length);
+}
+
+function previousCamera(){
+    selectCamera((current-1+cameras.length)%cameras.length);
+}
+
+function updateTime(){
+    const now = new Date();
+    document.getElementById("currentTime").textContent =
+        now.toLocaleTimeString("pl-PL");
+}
+
+setInterval(updateTime,1000);
+updateTime();
+selectCamera(0);
+</script>
+
+</body>
+</html>
