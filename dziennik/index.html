@@ -1,0 +1,536 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LOSTMEDIA — PATIENT-012</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Special+Elite&family=Space+Mono:wght@400;700&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at center, #20252b 0%, #101216 65%, #08090b 100%);
+    color: #d0d0c8;
+    font-family: 'Space Mono', monospace;
+}
+
+header {
+    height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 7%;
+    background: #090a0c;
+    border-bottom: 1px solid #34383d;
+}
+
+.logo {
+    color: #deded5;
+    font-size: 19px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.logo span {
+    color: #777d85;
+}
+
+.back {
+    color: #9299a1;
+    text-decoration: none;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.back:hover {
+    color: white;
+}
+
+main {
+    max-width: 1150px;
+    margin: 55px auto;
+    padding: 0 25px;
+}
+
+.topline {
+    color: #777f88;
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+h1 {
+    font-size: 27px;
+    letter-spacing: 2px;
+    font-weight: normal;
+    margin: 0;
+    color: #e3e3dd;
+}
+
+.subtitle {
+    color: #777e85;
+    font-size: 11px;
+    margin-top: 10px;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 65px;
+    margin-top: 55px;
+    align-items: start;
+}
+
+/* BOOK */
+
+.book-area {
+    text-align: center;
+}
+
+.book {
+    width: 310px;
+    height: 420px;
+    margin: 0 auto;
+    position: relative;
+    cursor: pointer;
+    perspective: 1000px;
+    filter: drop-shadow(15px 20px 20px #0009);
+    transition: transform .3s;
+}
+
+.book:hover {
+    transform: translateY(-7px) rotate(-1deg);
+}
+
+.book-cover {
+    position: absolute;
+    inset: 0;
+    border-radius: 5px 13px 13px 5px;
+    background:
+        linear-gradient(90deg, #101e38 0%, #1d3763 8%, #24477b 45%, #19345d 100%);
+    border: 1px solid #49648d;
+    box-shadow:
+        inset 5px 0 8px #080f1c,
+        inset -4px 0 8px #0b1c35,
+        7px 5px 0 #111d32,
+        10px 8px 0 #0b1424;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+    overflow: hidden;
+}
+
+.book-cover::before {
+    content: "";
+    position: absolute;
+    inset: 14px;
+    border: 1px solid #8da3c044;
+    pointer-events: none;
+}
+
+.book-cover::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 3px,
+        #ffffff05 4px
+    );
+    pointer-events: none;
+}
+
+.book-symbol {
+    font-size: 40px;
+    color: #8ca4c9;
+    margin-bottom: 45px;
+    opacity: .8;
+}
+
+.book-title {
+    font-family: 'Special Elite', serif;
+    font-size: 29px;
+    line-height: 1.5;
+    color: #d5deeb;
+    letter-spacing: 2px;
+}
+
+.book-small {
+    font-size: 9px;
+    letter-spacing: 4px;
+    color: #8da4c5;
+    margin-top: 35px;
+}
+
+.book-id {
+    position: absolute;
+    bottom: 32px;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #9eafc9;
+}
+
+.book-hint {
+    margin-top: 28px;
+    color: #858b92;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+/* AUDIO */
+
+.audio-area {
+    padding-top: 10px;
+}
+
+.section-title {
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: #c4c6c6;
+    border-bottom: 1px solid #353a40;
+    padding-bottom: 15px;
+    margin-bottom: 22px;
+}
+
+.audio-file {
+    background: #15181c;
+    border: 1px solid #343940;
+    padding: 18px;
+    margin-bottom: 15px;
+}
+
+.file-name {
+    font-size: 12px;
+    color: #c8cbd0;
+    margin-bottom: 14px;
+    letter-spacing: 1px;
+}
+
+audio {
+    width: 100%;
+    height: 35px;
+    filter: grayscale(1);
+}
+
+.audio-note {
+    font-size: 9px;
+    color: #626a72;
+    margin-top: 28px;
+    line-height: 1.8;
+}
+
+/* JOURNAL OPEN */
+
+.journal {
+    display: none;
+    margin-top: 55px;
+    animation: appear .5s ease;
+}
+
+.journal.open {
+    display: block;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.journal-paper {
+    max-width: 760px;
+    margin: auto;
+    background: #d0c9b5;
+    color: #292923;
+    padding: 55px 65px;
+    box-shadow: 0 15px 50px #0009;
+    font-family: 'Special Elite', serif;
+    position: relative;
+    line-height: 1.9;
+}
+
+.journal-paper::before {
+    content: "";
+    position: absolute;
+    left: 35px;
+    top: 0;
+    bottom: 0;
+    border-left: 1px solid #a68e7d;
+}
+
+.journal-heading {
+    font-size: 23px;
+    border-bottom: 1px solid #948d7e;
+    padding-bottom: 15px;
+    margin-bottom: 30px;
+}
+
+.entry {
+    margin-bottom: 35px;
+}
+
+.entry-date {
+    font-size: 13px;
+    color: #746b60;
+    margin-bottom: 12px;
+}
+
+.entry p {
+    font-size: 16px;
+    margin: 0;
+}
+
+.redacted {
+    background: #252521;
+    color: #252521;
+    padding: 0 5px;
+    user-select: none;
+}
+
+.last-line {
+    margin-top: 45px !important;
+    color: #7d3029;
+    font-size: 17px !important;
+}
+
+.close-journal {
+    display: block;
+    margin: 25px auto 0;
+    background: transparent;
+    border: 1px solid #6c747d;
+    color: #aeb5bd;
+    padding: 12px 25px;
+    font-family: inherit;
+    font-size: 10px;
+    letter-spacing: 2px;
+    cursor: pointer;
+}
+
+.close-journal:hover {
+    background: #22272d;
+}
+
+footer {
+    margin-top: 100px;
+    border-top: 1px solid #292d32;
+    padding: 25px;
+    text-align: center;
+    color: #555d65;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+@media(max-width: 750px) {
+    .layout {
+        grid-template-columns: 1fr;
+        gap: 55px;
+    }
+
+    .book {
+        width: 260px;
+        height: 360px;
+    }
+
+    .journal-paper {
+        padding: 40px 35px 40px 55px;
+    }
+
+    .journal-paper::before {
+        left: 27px;
+    }
+
+    main {
+        margin-top: 35px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">LOST<span>MEDIA</span></div>
+    <a class="back" href="/">← POWRÓT NA STRONĘ</a>
+</header>
+
+<main>
+
+    <div class="topline">ARCHIWUM PACJENTÓW / DOKUMENTACJA</div>
+    <h1>DZIENNIK PACJENTA</h1>
+    <div class="subtitle">
+        Dokumentacja prywatna — dostęp ograniczony.
+    </div>
+
+    <div class="layout" id="mainLayout">
+
+        <div class="book-area">
+            <div class="book" onclick="openJournal()">
+                <div class="book-cover">
+                    <div class="book-symbol">✳</div>
+                    <div class="book-title">
+                        PATIENT-012<br>
+                        DZIENNIK
+                    </div>
+                    <div class="book-small">LOSTMEDIA CLINIC</div>
+                    <div class="book-id">P-012 / 2004</div>
+                </div>
+            </div>
+
+            <div class="book-hint">
+                KLIKNIJ, ABY OTWORZYĆ DZIENNIK
+            </div>
+        </div>
+
+        <div class="audio-area">
+            <div class="section-title">ZAREJESTROWANE NAGRANIA</div>
+
+            <div class="audio-file">
+                <div class="file-name">010101.mp3</div>
+                <audio controls preload="none">
+                    <source src="010101.mp3" type="audio/mpeg">
+                </audio>
+            </div>
+
+            <div class="audio-file">
+                <div class="file-name">0101.mp3</div>
+                <audio controls preload="none">
+                    <source src="0101.mp3" type="audio/mpeg">
+                </audio>
+            </div>
+
+            <div class="audio-note">
+                PLIKI ODCZYTANE Z NOŚNIKA PACJENTA.<br>
+                DATY UTWORZENIA NIEZNANE.<br>
+                STATUS: ODCZYT MOŻLIWY.
+            </div>
+        </div>
+
+    </div>
+
+    <div class="journal" id="journal">
+
+        <div class="journal-paper">
+
+            <div class="journal-heading">
+                PATIENT-012 — ZAPISKI OSOBISTE
+            </div>
+
+            <div class="entry">
+                <div class="entry-date">03.04.2004</div>
+                <p>
+                    Powiedzieli, że to normalne. Że po kilku sesjach
+                    będę mógł przypomnieć sobie wszystko bez bólu.
+                    Nie wiem, dlaczego wszyscy tutaj tak często się
+                    uśmiechają. Nawet kiedy nie ma ku temu powodu.
+                </p>
+            </div>
+
+            <div class="entry">
+                <div class="entry-date">07.04.2004</div>
+                <p>
+                    Dzisiaj znowu słyszałem ten sam głos.
+                    Nie należał do żadnego z lekarzy.
+                    Dochodził z głośnika, zanim jeszcze rozpoczęła
+                    się sesja. Powiedział moje imię.
+                    Nie powiedziałem nikomu.
+                </p>
+            </div>
+
+            <div class="entry">
+                <div class="entry-date">11.04.2004</div>
+                <p>
+                    Zapytali mnie, czy pamiętam pokój.
+                    Powiedziałem, że nie.
+                    Lekarz spojrzał na drugą osobę w pomieszczeniu.
+                    Zapisali coś w dokumentacji.
+                    Potem zapytali ponownie.
+                </p>
+            </div>
+
+            <div class="entry">
+                <div class="entry-date">14.04.2004</div>
+                <p>
+                    W nocy obudziłem się z przekonaniem, że ktoś
+                    stoi przy łóżku. Nie widziałem twarzy.
+                    Pamiętam tylko niebieskie światło i dźwięk
+                    przypominający przewijanie taśmy.
+                </p>
+            </div>
+
+            <div class="entry">
+                <div class="entry-date">18.04.2004</div>
+                <p>
+                    Dzisiaj pokazali mi nagranie.
+                    Na ekranie byłem ja, siedzący na tym samym krześle.
+                    Nie pamiętam, żebym kiedykolwiek tam był.
+                    Na nagraniu mówiłem, żeby nie pozwolili im
+                    rozpocząć kolejnej sesji.
+                </p>
+            </div>
+
+            <div class="entry">
+                <div class="entry-date">21.04.2004</div>
+                <p>
+                    Zapytałem lekarza, ile razy już tu byłem.
+                    Odpowiedział, że to moja trzecia wizyta.
+                    Na mojej karcie widniało jednak coś innego.
+                    <span class="redacted">████████████</span>
+                </p>
+            </div>
+
+            <div class="entry">
+                <div class="entry-date">DATA NIEUSTALONA</div>
+                <p>
+                    Jeśli ktoś to czyta, proszę, nie odtwarzajcie
+                    nagrań w tej kolejności.
+                    Nie wiem, skąd wiem, że to ważne.
+                    Po prostu pamiętam, że ostatnim razem
+                    coś poszło nie tak.
+                </p>
+
+                <p class="last-line">
+                    Oni twierdzą, że nigdy nie było tu pacjenta 012.
+                </p>
+            </div>
+
+        </div>
+
+        <button class="close-journal" onclick="closeJournal()">
+            ZAMKNIJ DZIENNIK
+        </button>
+
+    </div>
+
+</main>
+
+<footer>
+    LOSTMEDIA © 2026 — SYSTEM DOKUMENTACJI PACJENTÓW
+</footer>
+
+<script>
+function openJournal() {
+    document.getElementById("mainLayout").style.display = "none";
+    document.getElementById("journal").classList.add("open");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function closeJournal() {
+    document.getElementById("journal").classList.remove("open");
+    document.getElementById("mainLayout").style.display = "grid";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+</script>
+
+</body>
+</html>
