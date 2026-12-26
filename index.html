@@ -1,13 +1,284 @@
+
 <!DOCTYPE html>
 <html lang="pl">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="refresh" content="0; url=/archive/">
-  <title>GACEKLEAK — przekierowanie</title>
-  <script>window.location.replace('/archive/');</script>
+  <meta name="theme-color" content="#080808">
+  <title>LOSTMEDIA</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #080808;
+      color: #fff;
+      font-family: "Space Grotesk", sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* TŁO GIF */
+    .background {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background-image: url("gif1.gif");
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
+    }
+
+    .background::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,.68);
+      backdrop-filter: blur(2px);
+    }
+
+    /* GŁÓWNY UKŁAD */
+    .container {
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 55px 20px 60px;
+    }
+
+    /* LOGO */
+    .logo {
+      width: 230px;
+      max-width: 70%;
+      height: auto;
+      object-fit: contain;
+      margin-bottom: 30px;
+      filter: drop-shadow(0 5px 25px rgba(0,0,0,.6));
+    }
+
+    /* PANEL */
+    .main-panel {
+      width: 100%;
+      max-width: 680px;
+      min-height: 650px;
+      background: rgba(10,10,10,.94);
+      border: 1px solid rgba(255,255,255,.13);
+      box-shadow: 0 20px 90px rgba(0,0,0,.65);
+      backdrop-filter: blur(15px);
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* NAWIGACJA */
+    .navigation {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 35px;
+      padding: 22px 15px;
+      border-bottom: 1px solid #292929;
+      flex-wrap: wrap;
+    }
+
+    .navigation a {
+      color: #888;
+      font-family: "Space Mono", monospace;
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-decoration: none;
+      transition: .2s;
+      cursor: default;
+    }
+
+    .navigation a:hover {
+      color: #fff;
+    }
+
+    /* NAGŁÓWEK PANELU */
+    .panel-header {
+      padding: 35px 35px 25px;
+      border-bottom: 1px solid #222;
+    }
+
+    .eyebrow {
+      font-family: "Space Mono", monospace;
+      font-size: 10px;
+      color: #777;
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+    }
+
+    .panel-header h1 {
+      font-size: 30px;
+      letter-spacing: -1px;
+      font-weight: 700;
+    }
+
+    .panel-header p {
+      color: #777;
+      font-size: 12px;
+      margin-top: 8px;
+    }
+
+    /* OBSZAR WPISÓW */
+    .posts {
+      flex: 1;
+      min-height: 370px;
+      padding: 25px 35px;
+    }
+
+    .posts-label {
+      color: #555;
+      font-family: "Space Mono", monospace;
+      font-size: 9px;
+      letter-spacing: 2px;
+    }
+
+    .empty {
+      min-height: 300px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      text-align: center;
+      gap: 12px;
+    }
+
+    .empty-icon {
+      font-size: 30px;
+      color: #444;
+    }
+
+    .empty h2 {
+      font-size: 14px;
+      font-weight: 600;
+      color: #888;
+    }
+
+    .empty p {
+      font-family: "Space Mono", monospace;
+      color: #555;
+      font-size: 9px;
+      letter-spacing: 1px;
+    }
+
+    /* STOPKA */
+    .panel-footer {
+      border-top: 1px solid #222;
+      padding: 18px 25px;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      color: #555;
+      font-family: "Space Mono", monospace;
+      font-size: 9px;
+      letter-spacing: 1px;
+    }
+
+    .panel-footer strong {
+      color: #aaa;
+      font-weight: 400;
+    }
+
+    /* RESPONSYWNOŚĆ */
+    @media(max-width: 550px) {
+      .container {
+        padding: 35px 13px;
+      }
+
+      .logo {
+        width: 190px;
+        margin-bottom: 22px;
+      }
+
+      .main-panel {
+        min-height: 600px;
+      }
+
+      .navigation {
+        gap: 20px;
+        padding: 19px 8px;
+      }
+
+      .navigation a {
+        font-size: 9px;
+      }
+
+      .panel-header {
+        padding: 28px 22px 22px;
+      }
+
+      .panel-header h1 {
+        font-size: 25px;
+      }
+
+      .posts {
+        padding: 20px 22px;
+      }
+
+      .panel-footer {
+        font-size: 8px;
+      }
+    }
+  </style>
 </head>
+
 <body>
-  <p>Przekierowywanie do <a href="/archive/">GACEKLEAK ARCHIVE</a>…</p>
+
+  <div class="background"></div>
+
+  <main class="container">
+
+    <!-- LOGO -->
+    <img src="gif2.gif" alt="LOSTMEDIA" class="logo">
+
+    <!-- GŁÓWNY PANEL -->
+    <section class="main-panel">
+
+      <!-- NAWIGACJA -->
+      <nav class="navigation">
+        <a>O NAS</a>
+        <a>START</a>
+        <a>ARCHIWUM</a>
+      </nav>
+
+      <!-- NAGŁÓWEK -->
+      <header class="panel-header">
+        <div class="eyebrow">LOSTMEDIA / OFFICIAL WEBSITE</div>
+        <h1>Strona główna</h1>
+        <p>Wpisy, informacje i aktualności od administratorów.</p>
+      </header>
+
+      <!-- WPISY -->
+      <section class="posts">
+        <div class="posts-label">LATEST POSTS / ADMINISTRATION</div>
+
+        <div class="empty">
+          <div class="empty-icon">✳</div>
+          <h2>Brak opublikowanych wpisów</h2>
+          <p>NOWE WPISY POJAWIĄ SIĘ WKRÓTCE</p>
+        </div>
+      </section>
+
+      <!-- STOPKA -->
+      <footer class="panel-footer">
+        <span>© 2026 <strong>LOSTMEDIA</strong></span>
+        <span>OFFICIAL PLATFORM</span>
+      </footer>
+
+    </section>
+
+  </main>
+
 </body>
 </html>
